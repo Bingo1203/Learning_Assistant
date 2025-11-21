@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white p-6 shadow-md rounded-md">
+  <h2 class="text-2xl font-bold mb-4 text-center">Course Topics</h2>
+  <div class="overflow-x-auto">
+    <table class="min-w-full border border-gray-300">
+      <thead class="bg-blue-600 text-white">
+        <tr>
+          <th class="py-2 px-4 text-left">Sr. No.</th>
+          <th class="py-2 px-4 text-left">Topic</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for topic in topics %}
+        <tr class="border-b">
+          <td class="py-2 px-4">{{ topic.sr }}</td>
+          <td class="py-2 px-4">
+            <p class="font-semibold">{{ topic.title }}</p>
+            <ul class="list-disc list-inside mt-2 text-gray-700">
+              {% for detail in topic.details %}
+              <li>{{ detail }}</li>
+              {% endfor %}
+            </ul>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

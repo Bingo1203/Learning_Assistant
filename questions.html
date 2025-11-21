@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white p-6 shadow-md rounded-md">
+  <h2 class="text-2xl font-bold mb-4 text-center">Sample Questions</h2>
+  {% for q in questions %}
+  <div class="bg-gray-100 p-4 mb-4 rounded-md">
+    <p class="font-semibold text-gray-700">{{ q }}</p>
+    <form method="POST">
+      <!-- We'll pass the question index via a hidden field -->
+      <input type="hidden" name="question_idx" value="{{ loop.index0 }}">
+      <input
+        type="text"
+        name="answer"
+        placeholder="Your answer..."
+        class="w-full mt-2 p-2 border border-gray-300 rounded"
+      />
+      <button
+        type="submit"
+        class="mt-2 bg-blue-600 text-white px-4 py-2 rounded"
+      >
+        Predict
+      </button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

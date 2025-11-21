@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white p-6 shadow-md rounded-md">
+  <h1 class="text-3xl font-bold text-center mb-4">Welcome to the AI Learning Assistant</h1>
+  <p class="text-center text-gray-700">
+    Guiding your progress, making predictions, and helping you improve!
+  </p>
+</div>
+
+<!-- 3D Rotating Box -->
+<div class="mt-8 bg-black rounded-md" style="width: 600px; height: 400px; margin: 0 auto;">
+  <canvas id="threeCanvas" style="width:100%; height:100%;"></canvas>
+</div>
+
+<script>
+  // Basic Three.js rotating box
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(
+    75,
+    600 / 400,  // aspect ratio
+    0.1,
+    1000
+  );
+  const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('threeCanvas') });
+  renderer.setSize(600, 400);
+
+  const geometry = new THREE.BoxGeometry();
+  const material = new THREE.MeshBasicMaterial({ color: 0x054ada });
+  const cube = new THREE.Mesh(geometry, material);
+  scene.add(cube);
+
+  camera.position.z = 3;
+
+  function animate() {
+    requestAnimationFrame(animate);
+    cube.rotation.x += 0.01;
+    cube.rotation.y += 0.01;
+    renderer.render(scene, camera);
+  }
+  animate();
+</script>
+{% endblock %}
